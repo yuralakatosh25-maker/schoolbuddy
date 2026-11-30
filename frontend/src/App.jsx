@@ -21,6 +21,7 @@ const UserProfile = lazy(() => import('./screens/UserProfile'))
 const SafeMap = lazy(() => import('./screens/SafeMap'))
 const Announcements = lazy(() => import('./screens/Announcements'))
 const Notifications = lazy(() => import('./screens/Notifications'))
+const Plus = lazy(() => import('./screens/Plus'))
 const loadSchedule = () => import('./screens/Schedule')
 const Schedule = lazyNamed(loadSchedule, 'Schedule')
 const Subjects = lazyNamed(loadSchedule, 'Subjects')
@@ -55,7 +56,7 @@ const screens = {
   meetings: Meetings, meeting: Meeting, map: SafeMap, groups: Groups, group: Group, events: Events, event: EventDetail,
   announcements: Announcements, notifications: Notifications, achievements: Achievements, wallet: Wallet,
   forum: Forum, post: ForumPost, officeHours: OfficeHours, trusted: TrustedContacts, settings: Settings,
-  editProfile: EditProfile,
+  editProfile: EditProfile, plus: Plus,
   findMentor: (p) => <Match pushed {...p} />,
   sosNew: (p) => <Sos pushed {...p} />,
 }
