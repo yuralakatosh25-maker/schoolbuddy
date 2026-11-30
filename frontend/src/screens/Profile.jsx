@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import {
   Camera, Pencil, QrCode, ScanLine, Gift, ShieldCheck, Settings as SettingsIcon, LogOut, Award, Flame, Coins, Users,
-  MailCheck, Repeat, Copy, Share2, FlaskConical, CalendarCheck,
+  MailCheck, Repeat, Copy, Share2, FlaskConical, CalendarCheck, Sparkles,
 } from 'lucide-react'
 import { useApp } from '../app/context'
 import { useNav } from '../app/nav'
@@ -11,6 +11,7 @@ import { Avatar, Badge, Button, Card, Chip, List, Row, Section, Sheet, Stat, Ver
 import { QrImage, QrScanner } from '../components/Qr'
 import { WaveBand } from '../components/Waves'
 import { profileQrValue } from '../lib/qr'
+import { usePlus, PLUS_PRICE } from '../lib/plus'
 
 export default function Profile() {
   const { t, me, setMe, reloadMe, logout, fail, toast, ask } = useApp()
@@ -19,6 +20,7 @@ export default function Profile() {
   const [qrOpen, setQrOpen] = useState(false)
   const [scanOpen, setScanOpen] = useState(false)
   const [inviteOpen, setInviteOpen] = useState(false)
+  const { active: plusActive } = usePlus(me.id)
 
   const onPhoto = async (e) => {
     const file = e.target.files?.[0]
@@ -72,6 +74,7 @@ export default function Profile() {
           {me.class && <Badge>{me.class}</Badge>}
           {me.emailVerified && <Badge tone="ok" icon={MailCheck}>{t('emailVerified')}</Badge>}
           <Badge tone={me.verified ? 'ok' : 'warn'} icon={ShieldCheck}>{me.verified ? t('verified') : t('notVerified')}</Badge>
+          {plusActive && <Badge tone="accent" icon={Sparkles}>Plus</Badge>}
           {me.isDemo && <Badge tone="info" icon={FlaskConical}>{t('demoBadge')}</Badge>}
         </div>
         {me.bio && <p className="mt-3 max-w-[320px] text-[14px] leading-5 text-muted">{me.bio}</p>}
@@ -99,6 +102,14 @@ export default function Profile() {
           {me.tags.length === 0 ? <span className="px-1 text-[13px] text-muted">{t('pickTagsFirst')}</span>
             : me.tags.map((x) => <Chip key={x.id} onClick={() => nav.setTab('match')}>{x.name}</Chip>)}
         </div>
+      </Section>
+
+      <Section>
+        <List>
+          <Row left={<Sparkles className="size-4 text-muted" />} title="SchoolBuddy Plus"
+            right={plusActive ? <Badge tone="ok">{t('plusActiveShort')}</Badge> : <span className="text-[13px] text-faint">{PLUS_PRICE} Kč / {t('plusYear')}</span>}
+            onClick={() => nav.push('plus')} />
+        </List>
       </Section>
 
       <Section>
